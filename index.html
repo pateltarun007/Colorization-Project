@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home - AutoChroma</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    header {
+      width: 100%;
+      background: #1a73e8;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+      font-size: 18px;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      border: 2px solid transparent;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    header a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: white;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: center;
+      padding: 40px 20px;
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+    }
+    form {
+      margin-top: 20px;
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    input[type="file"] {
+      display: block;
+      margin-bottom: 15px;
+    }
+    button, .download-btn {
+      padding: 10px 18px;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    button:hover, .download-btn:hover {
+      background-color: #155ab6;
+    }
+    .image-comparison {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .image-block {
+      flex: 1 1 45%;
+      text-align: center;
+    }
+    .image-block img {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+    .image-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    {% if username %}
+      <span>Welcome, <strong>{{ username }}</strong></span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </header>
+
+  <main>
+    <h1>Welcome to AutoChroma</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li class="flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if username %}
+      <p>You are logged in as <strong>{{ username }}</strong>.</p>
+
+      <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+        <label for="image">Upload an image to process:</label>
+        <input type="file" name="image" id="image" accept="image/*" required />
+        <button type="submit">Upload & Colorize</button>
+      </form>
+
+      {% if uploaded_image and not colorized_image %}
+        <!-- Show only uploaded image -->
+        <div class="image-comparison">
+          <div class="image-block">
+            <div class="image-title">Original Grayscale Image</div>
+            <img src="{{ url_for('uploaded_file', filename=uploaded_image) }}" alt="Uploaded Image" />
+          </div>
+        </div>
+      {% elif uploaded_image and colorized_image %}
+        <!-- Show both images -->
+        <div class="image-comparison">
+          <div class="image-block">
+            <div class="image-title">Original Grayscale Image</div>
+            <img src="{{ url_for('uploaded_file', filename=uploaded_image) }}" alt="Uploaded Image" />
+          </div>
+          <div class="image-block">
+            <div class="image-title">Colorized Output</div>
+            <img src="{{ url_for('static', filename='output/' + colorized_image) }}" alt="Colorized Image" />
+            <a class="download-btn" href="{{ url_for('static', filename='output/' + colorized_image) }}" download>Download</a>
+          </div>
+        </div>
+      {% endif %}
+
+    {% else %}
+      <p>Please login or register to upload and process images.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

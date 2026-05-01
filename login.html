@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - AutoChroma</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f0ff, #c3d9ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      user-select: none;
+    }
+    .container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 12px;
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.12),
+        0 1px 4px rgba(0, 0, 0, 0.06);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #1a73e8;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      user-select: text;
+    }
+    form {
+      text-align: left;
+    }
+    form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #444;
+      user-select: text;
+    }
+    form input[type="text"],
+    form input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      border: 1.8px solid #d0d7e6;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline-offset: 2px;
+    }
+    form input[type="text"]:focus,
+    form input[type="password"]:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 8px #a8c4ff;
+    }
+    button {
+      width: 100%;
+      padding: 14px 0;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.15s ease;
+      user-select: none;
+      box-shadow: 0 5px 12px rgba(26, 115, 232, 0.45);
+    }
+    button:hover {
+      background-color: #155ab6;
+      transform: scale(1.03);
+      box-shadow: 0 7px 20px rgba(21, 90, 182, 0.65);
+    }
+    p {
+      margin-top: 28px;
+      font-size: 0.95rem;
+      color: #555;
+      user-select: text;
+    }
+    a {
+      color: #1a73e8;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #155ab6;
+      text-decoration: underline;
+    }
+    .flash-success {
+      color: #188038;
+      background-color: #dbf0d8;
+      border: 1px solid #188038;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      border-radius: 7px;
+      user-select: text;
+    }
+    .flash-error {
+      color: #d93025;
+      background-color: #fce8e6;
+      border: 1px solid #d93025;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      border-radius: 7px;
+      user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Login</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('login') }}">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" required autocomplete="username" />
+      
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required autocomplete="current-password" />
+      
+      <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a>.</p>
+  </div>
+</body>
+</html>
